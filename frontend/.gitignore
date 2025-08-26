@@ -1,0 +1,8 @@
+node_modules
+*.log
+dist
+.output
+.nuxt
+.vercel
+.DS_Store
+node-compile-cache

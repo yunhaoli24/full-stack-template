@@ -1,0 +1,6 @@
+.venv
+__pycache__
+node_modules
+.output
+.nuxt
+.ruff_cache

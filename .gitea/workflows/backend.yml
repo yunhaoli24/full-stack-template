@@ -1,0 +1,33 @@
+name: backend-check
+on:
+  push:
+    branches: [ "*" ]
+    tags:     [ "*" ]
+
+jobs:
+  lint:
+    env:
+      UV_CACHE_DIR: ${{ gitea.workspace }}/.cache/uv
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          prune-cache: false
+          cache-local-path: ${{ gitea.workspace }}/.cache/uv
+      - name: Set up Python
+        run: uv python install
+      - name: Install dependencies
+        run: uv sync --locked --all-extras --dev
+
+      - name: Run ruff check
+        run: ./scripts/lint.sh
+
+      - name: Run tests
+        run: ./scripts/test.sh

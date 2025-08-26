@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     BACKEND_CORS_ORIGINS: list[str] = ["*"]
     WORK_DIR: str = "./"
     DEBUG: bool = True
-    DEVICE: str
+    DEVICE: str = "cpu"
 
     class Config:
         env_file = ".env"

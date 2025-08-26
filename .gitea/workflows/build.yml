@@ -39,9 +39,8 @@ jobs:
             ${{ vars.REGISTRY_HOST }}/${{ gitea.repository }}
           tags: |
             type=ref,event=branch
-            type=ref,event=pr
-            type=sha
             type=ref,event=tag
+            type=raw,value=${{ gitea.run_number }},enable={{is_default_branch}}
           labels: |
             org.opencontainers.image.source=${{ vars.REGISTRY_HOST }}/${{ gitea.repository }}
             org.opencontainers.image.revision=${{ gitea.sha }}

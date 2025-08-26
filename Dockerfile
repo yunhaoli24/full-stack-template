@@ -9,7 +9,7 @@ RUN pnpm install --frozen-lockfile --registry=https://registry.npmmirror.com
 COPY frontend/. .
 RUN pnpm build
 
-FROM ubuntu:24.04
+FROM nvidia/cuda:12.6.3-cudnn-devel-ubuntu22.04
 
 RUN apt update && apt install -y curl ffmpeg libsm6 libxext6 && apt clean
 
@@ -37,4 +37,5 @@ COPY --from=build-stage /workspace/frontend/.output /workspace/frontend/.output
 
 COPY docker-entrypoint.sh /workspace/docker-entrypoint.sh
 
+WORKDIR /workspace
 ENTRYPOINT [ "bash", "docker-entrypoint.sh" ]

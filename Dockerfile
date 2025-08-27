@@ -13,11 +13,13 @@ FROM nvidia/cuda:12.6.3-cudnn-devel-ubuntu22.04
 
 RUN apt update && apt install -y curl ffmpeg libsm6 libxext6 && apt clean
 
+# Install Node.js (v22) and expose `node` in PATH
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash \
     && export NVM_DIR="$HOME/.nvm" \
-    && [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" \
-    && [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" \
-    && nvm install 22
+    && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" \
+    && nvm install 22 \
+    && nvm alias default 22 \
+    && ln -s "$(bash -lc 'export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"; command -v node')" /usr/local/bin/node
 
 WORKDIR /workspace/backend/
 

@@ -10,9 +10,6 @@ jobs:
     defaults:
       run:
         working-directory: frontend
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       - uses: actions/checkout@v3
       - name: Setup Pnpm
@@ -23,12 +20,9 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: 22.x
-          node-version: 22.x
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
-          cache-dependency-path: frontend/pnpm-lock.yaml
       - name: Install
-        run: pnpm install && pnpm postinstall
         run: pnpm install && pnpm postinstall
 
       - name: Lint
@@ -36,6 +30,9 @@ jobs:
 
       - name: Typecheck
         run: pnpm typecheck
-        
+
       - name: Build
         run: pnpm build
+
+      - name: Test (coverage ≥ 90%)
+        run: pnpm test:cov

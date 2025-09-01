@@ -34,5 +34,5 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Test (coverage ≥ 90%)
+      - name: Test
         run: pnpm test:cov
